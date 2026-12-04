@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensor-data-integrity-analysis"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[project.scripts]
+sensor-data-integrity-analysis = "sensor_analysis.__main__:main"
+indus-ad-sensor-analysis = "sensor_analysis.__main__:main"
+sensor-gnss-analysis = "sensor_analysis.gnss_analysis:main"
+
+[project.optional-dependencies]
+indus = ["pyarrow>=15"]
+mcap = ["mcap>=1.1", "mcap-protobuf-support>=0.5"]
+plot = ["matplotlib>=3.7"]
+gnss = ["numpy>=1.24", "matplotlib>=3.7", "folium>=0.15"]
+
+[tool.setuptools.packages.find]
+include = ["sensor_analysis*"]
